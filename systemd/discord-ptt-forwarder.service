@@ -1,0 +1,14 @@
+[Unit]
+Description=Discord system-wide push-to-talk forwarder
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+Environment=DISPLAY=:0
+ExecStart=%h/.local/bin/discord-ptt-forwarder
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

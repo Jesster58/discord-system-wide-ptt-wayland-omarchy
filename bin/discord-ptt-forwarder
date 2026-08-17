@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+config="${XDG_CONFIG_HOME:-$HOME/.config}/discord-ptt.env"
+if [ -f "$config" ]; then
+    . "$config"
+fi
+
+: "${PTT_DEVICE:=/dev/input/by-id/usb-PCsensor_FootSwitch-event-kbd}"
+: "${PTT_EVDEV_KEY:=KEY_F13}"
+: "${PTT_X_KEYCODE:=191}"
+
+exec "$HOME/.local/lib/discord-ptt/discord-ptt-forwarder-bin" \
+    --device "$PTT_DEVICE" \
+    --evdev-key "$PTT_EVDEV_KEY" \
+    --x-keycode "$PTT_X_KEYCODE"
